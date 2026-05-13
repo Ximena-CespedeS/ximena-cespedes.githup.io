@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>La Vegetación · Esencia Verde</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+            background: linear-gradient(145deg, #e2f0e2 0%, #c8e0c0 100%);
+            color: #1e3a2f;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* contenedor principal suave */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        /* header con sombra natural */
+        .hero {
+            background: #1c4b3c;
+            background: linear-gradient(135deg, #1d5a46, #0f3e2f);
+            color: #f0f9e8;
+            border-radius: 2rem 2rem 2rem 2rem;
+            padding: 2rem 2rem 2rem 2rem;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 15px 30px -12px rgba(0, 20, 0, 0.3);
+            text-align: center;
+            transition: all 0.2s ease;
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            letter-spacing: -0.5px;
+            font-weight: 700;
+            text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.2);
+            word-break: keep-all;
+        }
+
+        .hero h1 span {
+            display: inline-block;
+            background: #e9f5cf;
+            color: #145a3b;
+            font-size: 2rem;
+            padding: 0 0.4rem;
+            border-radius: 60px;
+            margin: 0 0.2rem;
+            box-shadow: inset 0 1px 2px rgba(0,0,0,0.05), 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-top: 1rem;
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0.9;
+            font-weight: 400;
+        }
+
+        /* navegación sutil */
+        .nav-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 1.8rem 0 2.5rem 0;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 600;
+            background: #eef5e6;
+            padding: 0.6rem 1.5rem;
+            border-radius: 60px;
+            color: #1c5e45;
+            transition: all 0.25s;
+            box-shadow: 0 2px 5px rgba(0, 30, 0, 0.1);
+            backdrop-filter: blur(2px);
+            border: 1px solid #bfdfb5;
+        }
+
+        .nav-links a:hover {
+            background: #cbe5be;
+            color: #0b3a2a;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 18px rgba(50, 80, 30, 0.2);
+            border-color: #9bc48b;
+        }
+
+        /* secciones estilo tarjetas verdes */
+        .section-card {
+            background: #f6fef0;
+            border-radius: 2rem;
+            padding: 2rem 2rem;
+            margin-bottom: 2.8rem;
+            box-shadow: 0 8px 20px rgba(40, 60, 30, 0.12);
+            transition: transform 0.2s;
+            border-left: 8px solid #449e6c;
+        }
+
+        .section-card h2 {
+            font-size: 2rem;
+            border-left: 6px solid #2c8c5a;
+            padding-left: 1.1rem;
+            margin-bottom: 1.3rem;
+            color: #1b4d3c;
+            font-weight: 650;
+        }
+
+        .grid-plantas {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+            margin-top: 1.2rem;
+        }
+
+        .planta-card {
+            background: white;
+            border-radius: 1.5rem;
+            overflow: hidden;
+            flex: 1 1 250px;
+            max-width: 280px;
+            box-shadow: 0 10px 18px rgba(0, 0, 0, 0.08);
+            transition: all 0.25s ease;
+            border: 1px solid #c9e0bc;
+        }
+
+        .planta-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 28px -12px #2c6e4b66;
+            border-color: #77b38b;
+        }
+
+        .img-placeholder {
+            background: #d9ebcf;
+            height: 170px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4.5rem;
+            color: #307a54;
+            border-bottom: 2px solid #b3d9a0;
+        }
+
+        .planta-card h3 {
+            font-size: 1.5rem;
+            padding: 1rem 1rem 0.2rem 1rem;
+            color: #1e6a49;
+        }
+
+        .planta-card p {
+            padding: 0 1rem 1.2rem 1rem;
+            color: #2d4a3a;
+            font-size: 0.95rem;
+        }
+
+        /* lista tips */
+        .tips-list {
+            background: #e6f3e4;
+            border-radius: 1.5rem;
+            padding: 1.4rem 2rem;
+            list-style-type: none;
+            margin-top: 0.5rem;
+        }
+
+        .tips-list li {
+            margin-bottom: 0.9rem;
+            padding-left: 1.8rem;
+            position: relative;
+            font-weight: 500;
+        }
+
+        .tips-list li::before {
+            content: "🌱";
+            position: absolute;
+            left: -0.2rem;
+            top: -1px;
+            font-size: 1.2rem;
+        }
+
+        .frase-verde {
+            text-align: center;
+            font-size: 1.3rem;
+            background: #cfe8c3;
+            padding: 1.2rem;
+            border-radius: 3rem;
+            margin-top: 1rem;
+            font-style: italic;
+            color: #17593e;
+            font-weight: 500;
+        }
+
+        /* contacto formulario sutil */
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            max-width: 550px;
+            margin: 1.5rem 0 0.5rem;
+        }
+
+        .contact-form input, 
+        .contact-form textarea {
+            padding: 0.9rem 1rem;
+            border-radius: 50px;
+            border: 1px solid #bcddae;
+            background: #ffffffdb;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+
+        .contact-form textarea {
+            border-radius: 1.5rem;
+            resize: vertical;
+        }
+
+        .contact-form input:focus, 
+        .contact-form textarea:focus {
+            border-color: #399b67;
+            box-shadow: 0 0 0 3px #b8e0a4;
+            background: white;
+        }
+
+        .btn-enviar {
+            background: #2d7d55;
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 60px;
+            font-weight: bold;
+            font-size: 1.05rem;
+            cursor: pointer;
+            transition: 0.2s;
+            width: fit-content;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-enviar:hover {
+            background: #1f6242;
+            transform: scale(0.97);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding: 1.8rem 0.5rem;
+            border-top: 2px dashed #a7c89a;
+            color: #2a5e44;
+            font-weight: 500;
+            background: rgba(210, 235, 195, 0.5);
+            border-radius: 2rem;
+        }
+
+        @media (max-width: 650px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            .hero h1 span {
+                font-size: 1.4rem;
+            }
+            .hero p {
+                font-size: 1rem;
+            }
+            .section-card {
+                padding: 1.5rem;
+            }
+            .container {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- encabezado principal con titulo "La vegetacion" -->
+    <div class="hero">
+        <h1>🌿 La <span>Vegetación</span> 🌱</h1>
+        <p>Ximena Cespedes<p>
+        <p>Un rincón verde para conectar con la naturaleza, aprender y cuidar nuestras aliadas terrestres</p>
+    </div>
+
+    <!-- navegación suave interna -->
+    <div class="nav-links">
+        <a href="#especies">🌻 Especies</a>
+        <a href="#cuidados">🍃 Cuidados</a>
+        <a href="#contacto">📬 Contacto</a>
+        <a href="#frase">✨ Inspiración</a>
+    </div>
+
+    <!-- SECCIÓN 1: GALERÍA DE PLANTAS DESTACADAS -->
+    <div id="especies" class="section-card">
+        <h2>🌺 Plantas que alegran el mundo</h2>
+        <div class="grid-plantas">
+            <div class="planta-card">
+                <div class="img-placeholder">🌿🍃</div>
+                <h3>Helecho Espada</h3>
+                <p>Purifica el aire, ama la sombra y la humedad. Perfecto para interiores con alma verde.</p>
+            </div>
+            <div class="planta-card">
+                <div class="img-placeholder">🌵🌸</div>
+                <h3>Sansevieria</h3>
+                <p>También "lengua de suegra": resistente, oxigena de noche y necesita poca agua.</p>
+            </div>
+            <div class="planta-card">
+                <div class="img-placeholder">🍃🌞</div>
+                <h3>Albahaca Morada</h3>
+                <p>Aromática, llena de vida y energía. Ideal para huertos urbanos y cocina natural.</p>
+            </div>
+            <div class="planta-card">
+                <div class="img-placeholder">🌱🍂</div>
+                <h3>Potos Dorado</h3>
+                <p>Enredadera de rápido crecimiento, símbolo de buena suerte y vitalidad.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECCIÓN 2: CUIDADOS Y CONSEJOS -->
+    <div id="cuidados" class="section-card">
+        <h2>💧 Guía de cuidados esenciales</h2>
+        <ul class="tips-list">
+            <li><strong>Riego consciente:</strong> Cada planta tiene su ritmo. Antes de regar, toca la tierra; si está seca, es momento.</li>
+            <li><strong>Luz indirecta:</strong> La mayoría de las plantas de interior prefieren luz brillante pero sin sol directo fuerte.</li>
+            <li><strong>Hojas felices:</strong> Limpia el polvo con un paño húmedo para que respiren mejor.</li>
+            <li><strong>Abono natural:</strong> Cada 15 días en primavera/verano usa compost o fertilizante líquido orgánico.</li>
+            <li><strong>Macetas con drenaje:</strong> Evita encharcamientos que pudren raíces. ¡El drenaje es clave!</li>
+        </ul>
+        <div class="frase-verde" id="frase">
+            🌱 “La vegetación nos enseña paciencia: todo florece a su tiempo.” 🌼
+        </div>
+    </div>
+
+    <!-- SECCIÓN 3: BENEFICIOS DE LAS PLANTAS EN EL HOGAR -->
+    <div class="section-card">
+        <h2>🏡 Beneficios de llenar tu vida de verde</h2>
+        <div style="display: flex; flex-wrap: wrap; gap: 1.2rem; justify-content: space-between;">
+            <div style="flex: 1; min-width: 200px; background: #dff0da; border-radius: 1.2rem; padding: 1rem; text-align: center;">
+                <div style="font-size: 2rem;">🧘</div>
+                <h3 style="color:#266e49;">Reducen estrés</h3>
+                <p style="font-size: 0.9rem;">Estar cerca de vegetación disminuye la ansiedad y mejora el estado de ánimo.</p>
+            </div>
+            <div style="flex: 1; min-width: 200px; background: #dff0da; border-radius: 1.2rem; padding: 1rem; text-align: center;">
+                <div style="font-size: 2rem;">💨</div>
+                <h3 style="color:#266e49;">Aire más puro</h3>
+                <p style="font-size: 0.9rem;">Absorben CO2 y toxinas, liberando oxígeno fresco para tus espacios.</p>
+            </div>
+            <div style="flex: 1; min-width: 200px; background: #dff0da; border-radius: 1.2rem; padding: 1rem; text-align: center;">
+                <div style="font-size: 2rem;">🎨</div>
+                <h3 style="color:#266e49;">Belleza natural</h3>
+                <p style="font-size: 0.9rem;">Transforman cualquier rincón en un lugar armonioso y lleno de vida.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECCIÓN 4: CONTACTO Y SUSCRIPCIÓN VERDE -->
+    <div id="contacto" class="section-card">
+        <h2>📬 ¿Quieres más tips verdes?</h2>
+        <p style="margin-bottom: 0.8rem;">Déjanos tu mensaje o consulta, te enviaremos información sobre el mundo de la vegetación.</p>
+        <form class="contact-form" id="formContacto" action="#" method="post">
+            <input type="text" id="nombre" placeholder="🌿 Tu nombre" required>
+            <input type="email" id="email" placeholder="✉️ Correo electrónico" required>
+            <textarea rows="3" placeholder="Cuéntanos tu planta favorita o alguna duda..."></textarea>
+            <button type="button" class="btn-enviar" id="btnSubmitForm">Enviar mensaje</button>
+        </form>
+        <p id="formFeedback" style="margin-top: 0.8rem; font-size: 0.9rem; color: #2b6e4a;"></p>
+    </div>
+
+    <!-- FOOTER con detalles botánicos -->
+    <footer>
+        🌍 La Vegetación · Un espacio para celebrar la vida verde 🌿<br>
+        Inspirado en la naturaleza y el cuidado del planeta | 2025
+    </footer>
+</div>
+
+<!-- pequeño script para interacción y feedback del formulario -->
+<script>
+    (function() {
+        // Smooth scroll para enlaces internos
+        const links = document.querySelectorAll('.nav-links a');
+        links.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href').substring(1); // quitar #
+                const targetElement = document.getElementById(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start',
+                    });
+                }
+            });
+        });
+
+        // Manejo del botón del formulario (simulación, sin backend)
+        const submitBtn = document.getElementById('btnSubmitForm');
+        const feedbackDiv = document.getElementById('formFeedback');
+        const nombreInput = document.getElementById('nombre');
+        const emailInput = document.getElementById('email');
+        const textareaMsg = document.querySelector('#formContacto textarea');
+
+        if (submitBtn) {
+            submitBtn.addEventListener('click', function() {
+                const nombreVal = nombreInput?.value.trim() || '';
+                const emailVal = emailInput?.value.trim() || '';
+                const mensajeVal = textareaMsg?.value.trim() || '';
+
+                if (nombreVal === '') {
+                    feedbackDiv.innerHTML = '🍃 Por favor, escribe tu nombre para seguir en contacto.';
+                    feedbackDiv.style.color = '#b3432c';
+                    return;
+                }
+                if (emailVal === '' || !emailVal.includes('@') || !emailVal.includes('.')) {
+                    feedbackDiv.innerHTML = '📧 Ingresa un correo válido para recibir nuestra guía verde.';
+                    feedbackDiv.style.color = '#b3432c';
+                    return;
+                }
+
+                // simular envío exitoso
+                feedbackDiv.innerHTML = `✨ ¡Gracias ${nombreVal}! Hemos recibido tu mensaje. La vegetación te agradece tu interés 🌱. Recibirás novedades pronto.`;
+                feedbackDiv.style.color = '#1a6642';
+                // limpiar campos (opcional)
+                nombreInput.value = '';
+                emailInput.value = '';
+                if (textareaMsg) textareaMsg.value = '';
+                setTimeout(() => {
+                    if (feedbackDiv) {
+                        feedbackDiv.style.opacity = '0.8';
+                        setTimeout(() => {
+                            feedbackDiv.innerHTML = '';
+                            feedbackDiv.style.color = '#2b6e4a';
+                        }, 4000);
+                    }
+                }, 3000);
+            });
+        }
+
+        // Un detalle extra: añadir pequeña interactividad a las tarjetas de planta
+        const cards = document.querySelectorAll('.planta-card');
+        cards.forEach(card => {
+            card.addEventListener('click', () => {
+                const plantaNombre = card.querySelector('h3')?.innerText || 'planta';
+                // solo efecto sutil de consola opcional, no intrusivo
+                console.log(`🌿 Has mostrado interés en: ${plantaNombre}`);
+            });
+        });
+
+        // Al cargar la página mostrar mensaje fugaz sin molestar (solo para ambientar)
+        console.log('🌱 La vegetación te recibe con sus brazos verdes 🌿');
+    })();
+</script>
+</body>
+</html>
